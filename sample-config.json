@@ -36,7 +36,7 @@
       "from": "^http://localhost:4502/([^/?#][^?#]*?)(?:\\.html)?/*([?#].*)?$",
       "to": "http://localhost:4502/content/mysite/$1.html$2",
       "exclude": [
-        "^http://localhost:4502/(?:content|libs|apps|etc|conf|var|bin|system|crx|mnt|aem|home|tmp|oak|useradmin|siteadmin|content\\.html|editor\\.html|sites\\.html|assets\\.html|projects\\.html|start\\.html|welcome\\.html|crx\\.html)(?:[/?#]|$)",
+        "^http://localhost:4502/(?:content|libs|apps|etc|conf|var|bin|system|crx|mnt|aem|home|tmp|oak|useradmin|apis|siteadmin|content\\.html|editor\\.html|sites\\.html|assets\\.html|projects\\.html|start\\.html|welcome\\.html|crx\\.html)(?:[/?#]|$)",
         "^http://localhost:4502/[^?#]*\\.(?:[/?#]|$|[^h/?#][^/?#]*(?:[/?#]|$)|h(?:[/?#]|$|[^t/?#][^/?#]*(?:[/?#]|$)|t(?:[/?#]|$|[^m/?#][^/?#]*(?:[/?#]|$)|m(?:[/?#]|$|[^l/?#][^/?#]*(?:[/?#]|$)|l[^/?#][^/?#]*(?:[/?#]|$)))))",
         "^http://localhost:4502/[^?#]*://"
       ]
