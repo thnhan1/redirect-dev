@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="64" viewBox="0 0 262 64" role="img" aria-label="Chrome Web Store">
+  <title>Chrome Web Store</title>
+  <rect x="1" y="1" width="260" height="62" rx="14" fill="#171717" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+  <!-- Chrome logo -->
+  <g>
+    <path fill="#EA4335" d="M12.95 21 A22 22 0 0 1 51.05 21 L32 32 Z"/>
+    <path fill="#FBBC04" d="M51.05 21 A22 22 0 0 1 32 54 L32 32 Z"/>
+    <path fill="#34A853" d="M32 54 A22 22 0 0 1 12.95 21 L32 32 Z"/>
+    <circle cx="32" cy="32" r="9.7" fill="#fff"/>
+    <circle cx="32" cy="32" r="8.2" fill="#4285F4"/>
+  </g>
+  <text x="64" y="39" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#fff">Chrome Web Store</text>
+</svg>
