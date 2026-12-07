@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Redirect local",
+  "description": "URL redirect rules, AEM Author live-to-local rewriting and 404 auto-fix for localhost:4502.",
+  "version": "2.3.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "redirect-local@nhan.dev",
+      "strict_min_version": "124.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Redirect local",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "rules-core.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "webNavigation",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "https://localhost/*",
+    "http://127.0.0.1/*",
+    "https://127.0.0.1/*"
+  ]
+}

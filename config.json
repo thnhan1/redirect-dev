@@ -22,11 +22,6 @@
     "enabled": true,
     "localhostBase": "http://localhost:4502",
     "defaultSiteName": "mysite",
-    "prependEditorHtml": false,
     "liveDomains": []
-  },
-
-  "htmlFallback": {
-    "enabled": true
   }
 }

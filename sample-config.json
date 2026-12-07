@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "name": "Localhost HTTPS to HTTP",
+      "id": "localhost-https-to-http",
+      "description": "Redirect https://localhost:4502/* → http://localhost:4502/*",
+      "enabled": true,
+      "matchType": "prefix",
+      "from": "https://localhost:4502/",
+      "to": "http://localhost:4502/"
+    },
+    {
+      "name": "AEM localhost root",
+      "id": "aem-localhost-root",
+      "description": "http://localhost:4502/ → http://localhost:4502/aem/start.html",
+      "enabled": true,
+      "matchType": "exact",
+      "from": "http://localhost:4502/",
+      "to": "http://localhost:4502/aem/start.html"
+    },
+    {
+      "name": "AEM localhost root with query",
+      "id": "aem-localhost-root-query",
+      "description": "http://localhost:4502/?x=1 → http://localhost:4502/aem/start.html?x=1",
+      "enabled": true,
+      "matchType": "prefix",
+      "from": "http://localhost:4502/?",
+      "to": "http://localhost:4502/aem/start.html?"
+    },
+    {
+      "name": "AEM localhost path → /content/{site}/*.html (native)",
+      "id": "aem-localhost-path",
+      "description": "http://localhost:4502/<path> → http://localhost:4502/content/mysite/<path>.html — RE2-native: no lookaheads, so the browser redirects in native C++ (DNR) instead of waking the service worker. AEM system paths, non-.html assets and nested pasted URLs are excluded via native allow rules.",
+      "enabled": true,
+      "matchType": "regex",
+      "from": "^http://localhost:4502/([^/?#][^?#]*?)(?:\\.html)?/*([?#].*)?$",
+      "to": "http://localhost:4502/content/mysite/$1.html$2",
+      "exclude": [
+        "^http://localhost:4502/(?:content|libs|apps|etc|conf|var|bin|system|crx|mnt|aem|home|tmp|oak|useradmin|siteadmin|content\\.html|editor\\.html|sites\\.html|assets\\.html|projects\\.html|start\\.html|welcome\\.html|crx\\.html)(?:[/?#]|$)",
+        "^http://localhost:4502/[^?#]*\\.(?:[/?#]|$|[^h/?#][^/?#]*(?:[/?#]|$)|h(?:[/?#]|$|[^t/?#][^/?#]*(?:[/?#]|$)|t(?:[/?#]|$|[^m/?#][^/?#]*(?:[/?#]|$)|m(?:[/?#]|$|[^l/?#][^/?#]*(?:[/?#]|$)|l[^/?#][^/?#]*(?:[/?#]|$)))))",
+        "^http://localhost:4502/[^?#]*://"
+      ]
+    }
+  ],
+  "aemAuthorRewrite": {
+    "enabled": true,
+    "localhostBase": "http://localhost:4502",
+    "defaultSiteName": "mysite",
+    "liveDomains": [],
+    "instantRedirect": false
+  }
+}

@@ -4,123 +4,224 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Redirect local</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="popup.css">
   <script src="theme.js"></script>
 </head>
 <body>
-  <header>
-    <div class="top">
+  <header class="app-header">
+    <div class="brand-row">
       <div class="brand">
         <span class="logo"><img src="icons/icon48.png" alt=""></span>
-        <div class="title">Redirect local</div>
+        <span class="wordmark">Redirect local</span>
       </div>
-      <div class="top-actions">
-        <button class="btn ok" id="openInEditorBtn" title="Toggle the current page between Editor and Preview">✏️ Edit Mode</button>
-        <button class="btn primary" id="saveAllBtn" title="Changes are saved automatically (Ctrl+S to save now)">💾 Save</button>
-        <button class="icon" id="theme" type="button" title="Toggle light/dark theme">🌙</button>
+      <div class="header-actions">
+        <button class="icon-btn" id="saveAllBtn" type="button" title="Save now (Ctrl+S)" aria-label="Save configuration">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/>
+            <path d="M17 21v-8H7v8"/>
+            <path d="M7 3v5h8"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="theme" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="tabs">
-      <button class="tab active" data-tab="aem">⚡ Author</button>
-      <button class="tab" data-tab="rules">📋 Rules <b id="ruleCount">0</b></button>
-      <button class="tab" data-tab="json">⚙️ JSON</button>
+
+    <div class="page-bar">
+      <code class="page-path" id="pagePath" title="Current page">-</code>
+      <button class="chip" id="copyPathBtn" type="button" title="Copy path without host"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Path</span></button>
+      <button class="chip" id="copyUrlBtn" type="button" title="Copy full URL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>URL</span></button>
     </div>
+
+    <div class="quick-actions">
+      <button class="action action-primary" id="openInEditorBtn" type="button" title="Toggle the current page between Editor and Preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span id="editorBtnLabel">Open in AEM Editor</span>
+      </button>
+      <button class="action" id="openInCrxBtn" type="button" title="Open CRX/DE Lite for the current resource">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m8 6-6 6 6 6"/>
+          <path d="m16 6 6 6-6 6"/>
+        </svg>
+        <span>Open in CRX/DE</span>
+      </button>
+    </div>
+    <div class="open-target" role="radiogroup" aria-label="Open in">
+      <span>Open in</span>
+      <div class="seg-group">
+        <button type="button" class="seg" data-target="current" role="radio">Current tab</button>
+        <button type="button" class="seg" data-target="new" role="radio">New tab</button>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="aem" type="button" role="tab" aria-selected="true">Author</button>
+      <button class="tab" data-tab="rules" type="button" role="tab" aria-selected="false">Rules <b id="ruleCount">0</b></button>
+      <button class="tab" data-tab="json" type="button" role="tab" aria-selected="false">JSON</button>
+    </nav>
   </header>
 
   <main>
     <!-- Author -->
-    <section class="panel active" id="panel-aem">
+    <section class="panel active" id="panel-aem" role="tabpanel">
+      <div class="section-head">
+        <span class="eyebrow">Author rewriter</span>
+        <span class="section-meta">live → local</span>
+      </div>
       <div class="card">
         <div class="card-head">
-          <span>Author Site Rewriter</span>
-          <label class="switch"><input type="checkbox" id="aemEnabled"><span class="slider"></span></label>
+          <div class="card-heading">
+            <h2>Site rewriter</h2>
+            <p>Map live or nested URLs to <code>/content/{site}/…html</code> when local returns 200.</p>
+          </div>
+          <label class="switch" title="Enable site rewriter">
+            <input type="checkbox" id="aemEnabled" aria-label="Enable site rewriter">
+            <span class="slider"></span>
+          </label>
         </div>
         <div class="card-body">
-          <p class="desc">Rewrite live or nested URLs to <code>/content/{site}/...html</code> if local returns 200.</p>
           <div class="field">
-            <label for="aemSiteName">Default Site Name</label>
-            <input id="aemSiteName" placeholder="mysite" spellcheck="false">
+            <label class="field-label" for="aemSiteName">Default site name</label>
+            <input id="aemSiteName" placeholder="mysite" spellcheck="false" autocomplete="off">
           </div>
           <div class="field">
-            <label for="newLiveDomainInput">Live Domains</label>
-            <div class="row">
+            <div class="card-head" style="padding:0">
+              <div class="card-heading">
+                <label class="field-label" for="aemInstant">Instant redirect</label>
+                <p>Skip the page-exists check and redirect extensionless paths at once. May hit a 404.</p>
+              </div>
+              <label class="switch" title="Instant redirect (skip existence check)">
+                <input type="checkbox" id="aemInstant" aria-label="Instant redirect without checking the page exists">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="newLiveDomainInput">Live domains</label>
+            <div class="row domain-row">
               <select id="newLiveDomainScheme" class="scheme" aria-label="Scheme">
                 <option value="https" selected>https://</option>
                 <option value="http">http://</option>
               </select>
               <input id="newLiveDomainInput" placeholder="example.com" spellcheck="false" autocomplete="off">
-              <button class="btn" id="addLiveDomainBtn">Add</button>
+              <button class="btn" id="addLiveDomainBtn" type="button">Add</button>
             </div>
             <div class="tags" id="liveDomainsList"></div>
           </div>
-          <div class="field" style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-            <label for="aemPrependEditor" style="margin:0; cursor:pointer;">Open in Editor (<code>/editor.html/...</code>)</label>
-            <label class="switch"><input type="checkbox" id="aemPrependEditor"><span class="slider"></span></label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span>404 Auto-Fix</span>
-          <label class="switch"><input type="checkbox" id="htmlFallbackEnabled"><span class="slider"></span></label>
-        </div>
-        <div class="card-body">
-          <p class="desc" style="margin:0">On 404/403, auto-try <code>.html</code> and <code>/content/<span id="fallbackSite">mysite</span></code>.</p>
         </div>
       </div>
     </section>
 
     <!-- Rules -->
-    <section class="panel" id="panel-rules">
+    <section class="panel" id="panel-rules" role="tabpanel">
+      <div class="section-head">
+        <span class="eyebrow">Rule builder</span>
+      </div>
       <div class="card" id="ruleFormCard">
-        <div class="card-head"><span id="rulesFormTitle">Add new rule</span></div>
+        <div class="card-head">
+          <div class="card-heading">
+            <h2 id="rulesFormTitle">New rule</h2>
+            <p>Match a URL pattern and send it somewhere else.</p>
+          </div>
+        </div>
         <div class="card-body">
           <div class="grid2">
-            <div class="field"><label for="ruleTypeInput">Match type</label>
+            <div class="field">
+              <label class="field-label" for="ruleTypeInput">Match type</label>
               <select id="ruleTypeInput">
                 <option value="prefix">prefix</option>
+                <option value="wildcard">wildcard (*)</option>
                 <option value="exact">exact</option>
                 <option value="regex">regex</option>
               </select>
             </div>
-            <div class="field"><label for="ruleNameInput">Name</label><input id="ruleNameInput" placeholder="My rule (optional)" spellcheck="false"></div>
+            <div class="field">
+              <label class="field-label" for="ruleNameInput">Name</label>
+              <input id="ruleNameInput" placeholder="My rule" spellcheck="false">
+            </div>
           </div>
           <div class="field">
-            <label for="ruleFromInput">From (one or more URLs, one per line)</label>
-            <textarea id="ruleFromInput" class="mono" rows="2" placeholder="http://localhost:4502/link1&#10;http://localhost:4502/link2" spellcheck="false" style="resize:vertical; min-height:48px;"></textarea>
+            <label class="field-label" for="ruleFromInput">From <span class="field-hint">one per line</span></label>
+            <textarea id="ruleFromInput" class="mono" rows="2" placeholder="http://localhost:4502/link1&#10;http://localhost:4502/link2" spellcheck="false"></textarea>
           </div>
-          <div class="field"><label for="ruleToInput">To</label><input id="ruleToInput" class="mono" placeholder="http://localhost:4502/" spellcheck="false"></div>
-          <div class="field"><label for="ruleDescInput">Description (optional)</label><input id="ruleDescInput" placeholder="Rule description..."></div>
-          <div class="row">
-            <button class="btn primary block" id="addRuleBtn" style="flex:1;">＋ Add rule</button>
-            <button class="btn danger hidden" id="cancelRuleEditBtn" type="button">✕ Cancel</button>
+          <div class="field">
+            <label class="field-label" for="ruleToInput">To</label>
+            <input id="ruleToInput" class="mono" placeholder="http://localhost:4502/" spellcheck="false">
+          </div>
+          <div class="field">
+            <label class="field-label" for="ruleExcludeInput">Exclude <span class="field-hint">regex, one per line — never rewrite matching URLs</span></label>
+            <textarea id="ruleExcludeInput" class="mono" rows="2" placeholder="^http://localhost:4502/(libs|apps|etc)(?:[/?#]|$)&#10;^http://localhost:4502/[^?#]*\.css(?:[?#]|$)" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="ruleDescInput">Description</label>
+            <input id="ruleDescInput" placeholder="Rule description…">
+          </div>
+          <div class="row form-actions">
+            <button class="btn btn-primary grow" id="addRuleBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span id="addRuleBtnLabel">Add rule</span>
+            </button>
+            <button class="btn hidden" id="cancelRuleEditBtn" type="button">Cancel</button>
           </div>
         </div>
       </div>
-      <div class="section-title"><span>Configured rules</span></div>
+
+      <div class="section-head">
+        <span class="eyebrow">Configured rules</span>
+      </div>
       <div id="rulesContainer"></div>
     </section>
 
     <!-- JSON -->
-    <section class="panel" id="panel-json">
-      <div class="section-title" style="margin-top:0">
-        <span>JSON Config</span>
-        <span class="row">
-          <button class="btn" id="copyJsonBtn" title="Copy the whole JSON config">📋 Copy</button>
-          <button class="btn" id="formatJsonBtn">✨ Format</button>
-          <button class="btn danger" id="resetBtn" title="Restore default config">↺ Reset</button>
+    <section class="panel" id="panel-json" role="tabpanel">
+      <div class="section-head">
+        <span class="eyebrow">JSON config</span>
+        <span class="section-actions">
+          <button class="btn btn-quiet" id="copyJsonBtn" type="button" title="Copy the whole JSON config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="12" height="12" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+          <button class="btn btn-quiet" id="formatJsonBtn" type="button" title="Pretty-print the JSON">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7Z"/>
+              <path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7Z"/>
+            </svg>
+            Format
+          </button>
+          <button class="btn btn-quiet danger" id="resetBtn" type="button" title="Restore default config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7"/>
+              <path d="M3 4v5h5"/>
+            </svg>
+            Reset
+          </button>
         </span>
       </div>
       <div class="editor">
         <pre id="jsonHighlight" aria-hidden="true"></pre>
-        <textarea id="jsonArea" spellcheck="false"></textarea>
+        <textarea id="jsonArea" spellcheck="false" aria-label="JSON configuration"></textarea>
       </div>
-      <div id="jsonStatus" class="status"></div>
+      <div id="jsonStatus" class="status" role="status"></div>
     </section>
   </main>
 
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
   <script src="rules-core.js"></script>
   <script src="popup.js"></script>
 </body>

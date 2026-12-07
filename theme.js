@@ -18,8 +18,9 @@
     try { localStorage.setItem(KEY, theme); } catch {}
     const btn = document.getElementById("theme");
     if (btn) {
-      btn.textContent = theme === "dark" ? "☀️" : "🌙";
+      // The sun/moon SVGs are both in the markup; CSS shows the right one.
       btn.title = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      btn.setAttribute("aria-label", btn.title);
     }
   }
 
