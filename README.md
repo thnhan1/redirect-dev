@@ -59,6 +59,8 @@ Output in `dist/`:
 
 ## ⚙️ Configuration Format
 
+A complete, ready-to-use example lives in [`sample-config.json`](sample-config.json) — copy it into the popup's JSON tab and replace `mysite` with your site name.
+
 You can configure options through the popup UI or directly edit the **JSON** tab:
 
 ```json

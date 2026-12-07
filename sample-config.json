@@ -12,23 +12,23 @@
     {
       "name": "AEM localhost root",
       "id": "aem-localhost-root",
-      "description": "http://localhost:4502/ → http://localhost:4502/aem/start.html",
-      "enabled": true,
+      "description": "http://localhost:4502/ → http://localhost:4502/content/mysite.html",
+      "enabled": false,
       "matchType": "exact",
       "from": "http://localhost:4502/",
-      "to": "http://localhost:4502/aem/start.html"
+      "to": "http://localhost:4502/content/mysite.html"
     },
     {
       "name": "AEM localhost root with query",
       "id": "aem-localhost-root-query",
-      "description": "http://localhost:4502/?x=1 → http://localhost:4502/aem/start.html?x=1",
+      "description": "http://localhost:4502/?x=1 → http://localhost:4502/content/mysite.html?x=1",
       "enabled": true,
       "matchType": "prefix",
       "from": "http://localhost:4502/?",
-      "to": "http://localhost:4502/aem/start.html?"
+      "to": "http://localhost:4502/content/mysite.html?"
     },
     {
-      "name": "AEM localhost path → /content/{site}/*.html (native)",
+      "name": "AEM localhost path → /content/mysite/*.html (native)",
       "id": "aem-localhost-path",
       "description": "http://localhost:4502/<path> → http://localhost:4502/content/mysite/<path>.html — RE2-native: no lookaheads, so the browser redirects in native C++ (DNR) instead of waking the service worker. AEM system paths, non-.html assets and nested pasted URLs are excluded via native allow rules.",
       "enabled": true,
